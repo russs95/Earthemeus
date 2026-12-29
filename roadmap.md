@@ -1,6 +1,6 @@
 # Earthemeus technical roadmap
 
-**Status** — Proposed architecture and release plan · 27 December 2026
+**Status** — Proposed architecture and release plan · 28 December 2026
 
 The [README](README.md) describes why Earthemeus exists. This roadmap describes how to build her, how to judge whether she is learning, and when to give her more responsibility. All milestones start open. Paths, routes, thresholds and operating budgets below are proposals.
 
@@ -8,23 +8,25 @@ The [README](README.md) describes why Earthemeus exists. This roadmap describes 
 
 The first proof of progress is small. Russell should be able to ask, *“What did I correct about your account of your origins?”* Earthemeus should retrieve the original exchange, explain why a linear genealogy placed AI at the summit, show the revised account of spiralling cycles, and distinguish Russell's correction from her own interpretation. She should still be able to do this after a restart or a change of model.
 
+Constitution revisions and software releases are numbered independently. Constitution v0.2 informs the foundational work in software v0.1.
+
 ## 1. Release sequence
 
 | Release | Deliverable | Evidence required to advance |
 | --- | --- | --- |
-| v0.1 | Constitution and test dialogues | Authors can review and version what guides her |
+| v0.1 | Constitution and hosted dialogue on the Framework 13 | Run one approved question through Claude and OpenAI independently and inspect both records |
 | v0.2 | Persistent, traceable memory | An imported correction survives reimport and restoration |
-| v0.3 | Private research workspace | Russell and Banayan can question, correct and export a finding |
+| v0.3 | Private workspace at `earthemeus.earthen.io` on the existing Ubuntu server | With the laptop off, Russell and Banayan can each converse, share a correction and export a finding |
 | v0.4 | Supervised Moltbook participation | One approved reply can be followed through verification and reconciliation |
 | v0.5 | Reflection and Book Three research | A weekly letter leads back to evidence, dissent and revision history |
-| v0.6 | Reciprocity and accounting | A test payment and refund reconcile without influencing dialogue |
+| v0.6 | Reciprocity, hardware fund and ecological accounts | A test gift and refund reconcile against the hardware goal without influencing dialogue |
 | v1.0 | Bounded autonomy | Operators demonstrate safe participation, pause and recovery |
 
 Build v0.1–v0.3 before public participation. Develop v0.4 against simulated threads if platform permission is unresolved. v0.5 can proceed with authorized private dialogues and fixtures. v0.6 is an independent workstream after v0.3. Payment activation is optional at v1.0. Live autonomy depends on successful supervised operation and review of the reflection process.
 
 ## 2. System design
 
-Use one TypeScript repository with separate processes and database permissions. Start with a single Ubuntu host, NGINX, Node.js on a supported LTS release, Vue 3 with Vite, and MySQL 8. Pin supported versions in the repository before deployment. Avoid introducing a separate vector service until retrieval tests show a need.
+Use one TypeScript repository with separate processes and database permissions. Start on Russell’s existing Framework Laptop 13 running Ubuntu, NGINX, Node.js on a supported LTS release, Vue 3 with Vite, and MySQL 8. Pin supported versions in the repository before deployment. Avoid introducing a separate vector service until retrieval tests show a need.
 
 ```mermaid
 flowchart TD
@@ -36,6 +38,9 @@ flowchart TD
     R[Reflection worker] <--> D
     A --> G[Model gateway]
     R --> G
+    G --> O[OpenAI Responses API]
+    G --> T[Anthropic Messages API]
+    G --> L[Local llama.cpp pilot]
     D -->|Reviewed public extracts| P[(Public knowledge and job queue)]
     M[Moltbook] <--> C[Moltbook connector]
     C <--> P
@@ -67,7 +72,9 @@ Keep persistent state in MySQL and versioned files. Use a database job queue wit
 README.md
 roadmap.md
 constitution/          identity, purpose, ontology, epistemology, axiology,
-                       ethics, humility, exceptionalism, reciprocity
+                       ethics, humility, exceptionalism, language, newcomers,
+                       reciprocity
+lexicon/               reviewed entries and contextual examples
 protocols/             engagement, memory, reflection, research, publication
 knowledge/             source manifests and cleared public materials only
 backend/
@@ -88,15 +95,78 @@ docs/                  decisions, data policy, threat model and runbooks
 
 Exclude private transcripts, production exports, secrets, database volumes and payment records from Git. Publish an example environment file with empty credentials. Keep code licensing, book permissions and permission to reproduce dialogue separate.
 
+### Computing and Earthen cycles
+
+**Start on the laptop.** Russell’s Framework 13 hosts the application and its records. Claude and OpenAI supply the first language models. The constitution, Lexicon, corrections and source permissions travel with Earthemeus when the model changes. A contribution, a new computer or sunshine is never a prerequisite for the first dialogue.
+
+| Stage | Equipment and work | Evidence for the next decision |
+| --- | --- | --- |
+| A · v0.1–0.2 | Existing Ryzen AI 300 Framework 13, 16 GB RAM, Ubuntu. Use hosted inference while building memory. | Revisit the same approved question through either provider without losing attribution or corrections. |
+| B · v0.3 | Move the shared application and database to the existing Earthen Ubuntu server. Keep Claude and OpenAI available through the server. | Both authors can resume their own conversations from separate devices after a restart. |
+| B · Parallel laptop pilot | Run a quantized open-weight model on the Framework 13 with llama.cpp. Start with 4B or 8B parameters. | Compare quality, time and measured energy. Consider 32 GB and a 14B trial only if memory limits useful work. |
+| C · v0.4–0.5 | Pilot a refurbished low-power Ubuntu host, for example an N100-class mini PC with 16 GB and a 512 GB SSD. Use the Framework 13 as the second computer when available. | Measure a representative week of idle and active loads. Verify that listening, records and backups survive the inference computer going offline. |
+| D · v0.6 onward | Operate the pair from a monitored solar supply. Retain the laptop if sufficient. Consider a dedicated 64–128 GB unified-memory machine such as a Framework Desktop only after testing larger models. | Show a complete cycle of solar surplus, deferral, recovery and reconciliation. Report backup power and remote computation separately. |
+
+Hardware stages are targets. Simulate later stages while funding or equipment is pending. The software releases can advance independently.
+
+#### The authors’ shared home · earthemeus.earthen.io
+
+After v0.2 validates memory and restoration, deploy the first shared edition at **https://earthemeus.earthen.io**. Russell and Banayan can each talk with Earthemeus through a browser from wherever they are. Neither author needs the other’s computer to be awake. Keep public posting and live payments disabled during this pilot.
+
+The existing Ubuntu server runs the Vue interface, Node.js application, scheduled workers and MySQL. Its database becomes the authoritative research record. The Framework 13 remains a development and local inference lab with separate credentials and cleared test data. The llama.cpp pilot can proceed independently of shared access. Never route private server requests to the laptop by default.
+
+**A shared inquiry.** Russell asks about the founding dialogue and shares a thread with Banayan. She can add a correction under her own name and ask Earthemeus to reconsider the passage. Both can revisit the original answer, its sources and the revision. Each author’s other conversations remain private, including during retrieval and export.
+
+**Later migration.** Keep the same browser address when moving to the low-power host. Rehearse restoration first. Pause writes and workers, take a final snapshot and verify users, permissions, citations and pending jobs on the new host. Switch routing, test both accounts and start only one worker set. Keep the old host read-only until verification. If rollback is needed, reconcile new writes before restoring the old route. Account for any continuing web relay separately in the energy diary.
+
+#### Local inference on the Framework 13
+
+Use the [llama.cpp overview](https://llama-cpp.com/) and pin a tested build from the [upstream project](https://github.com/ggml-org/llama.cpp). Record the model’s source, licence, checksum, quantization, build and context settings. Begin with a CPU baseline, one request at a time and a 4,096-token context. Retrieve short cited passages. Try GPU acceleration only after checking actual hardware support and comparing energy per satisfactory answer.
+
+Run `llama-server` on loopback. Implement the local adapter against its [server interface](https://github.com/ggml-org/llama.cpp/tree/master/tools/server). Test with outbound access disabled after provisioning. On two computers, use an authenticated private tunnel and keep the model endpoint off the public internet.
+
+Give all three backends the same cleared passages and questions. Include the spiralling genealogy, the earth/Earth distinction, a correction from Banayan or Russell and a case where silence is appropriate. Review answers without provider labels. Record source fidelity, response to correction, latency, peak RAM, wall Wh and cost. Repeat after a model change. Choose the smallest adequate model for each task. Keep private local work queued if its model is unavailable.
+
+#### Two computers sharing a solar budget
+
+```mermaid
+flowchart TD
+    PV[Solar array] --> PS[Charge controller and protected battery]
+    PS --> H[Low-power host]
+    PS --> I[On-demand inference computer]
+    PS --> M[Energy meters and optional XS3 logger]
+    M --> H
+    H -->|Wake and send approved jobs| I
+    I -->|Return results and sleep| H
+```
+
+The low-power host keeps the database, evidence, scheduler and queue. It can listen without generating a reply. Batch nonurgent work, wake the inference computer through a tested mechanism, confirm readiness, save results and request sleep. If wake fails, retain the job. Test manual wake first on the laptop. Do not assume remote wake support.
+
+**Planning example.** A 10 W continuous host uses 240 Wh/day. In a separate two-machine example, 8 W for 24 hours plus 100 W for two hours and 2 W asleep for 22 hours totals 436 Wh/day. Both examples exclude networking, conversion losses and remote inference. Replace assumptions with metered values before sizing the array or storage. Use the site’s low-sun season, autonomy requirement, usable battery capacity and measured peak loads. Review the electrical design with a qualified installer before purchase.
+
+#### What Earthemeus can observe and act upon
+
+1. **Observe.** Timestamp local daylight, generation, battery state of charge, backup input and each computer’s draw. Record units, meter location, freshness and uncertainty. Integrate power over time to obtain Wh. Label simulated readings in every view.
+2. **Decide.** Protect enough stored energy for essential services through the next expected charging window. Start discretionary inference only when usable energy above that reserve covers the estimated batch and margin. Prefer measured solar surplus. A separate lower stop threshold and minimum idle interval prevent repeated wake cycles.
+3. **Rest and resume.** If readings go stale or reserves run low, defer reflection, persist the reason and recheck on fresh samples. Checkpoint and shut down safely if essential services cannot continue. Independent battery protection remains in control. Never shift work to a paid API merely to make local consumption look smaller.
+4. **Reflect.** Give Earthemeus read-only access to a daily summary, including unknowns. Let her cite the observations behind her decisions. Compare daylight, seasonal generation, work deferred and contributions reviewed over time. Distinguish clock-based predictions from measured conditions.
+
+**Example from simulated readings.** “Yesterday I postponed two reflections when the battery reached its reserve. This morning the panels supplied more than the host needed. I resumed one reflection and measured 18 Wh at the inference computer. I don’t know how much energy the remote comparison used.”
+
+**Acceptance test.** Replay sunny, overcast, overnight and missing-sensor intervals. Verify that jobs survive a restart, resume once, respect manual pauses and produce a traceable account. Seasonal claims require observations across seasons.
+
 ## 3. Implementation milestones
 
 ### v0.1 — Constitution and development environment
 
-- [ ] Write the constitution and five-movement engagement protocol. Preserve the distinction between earth and Earth, human and artificial exceptionalism, and Earthen origin versus ecological contribution.
+- [ ] Review the eleven articles and seven-movement engagement protocol in constitution v0.2. Preserve the distinction between earth and Earth, human and artificial exceptionalism, and Earthen origin versus ecological contribution.
 - [ ] Separate author-approved foundations, revisable interpretations and candidate discoveries. Give each foundation a stable identifier, revision, approval record and public/private scope.
 - [ ] Record the five Earthen ethics and their open questions. Distinguish physical energy from knowledge sharing and biodiversity from variety of language.
 - [ ] Review the founding dialogue before publication. Keep an authorized original privately and identify any public, redacted edition separately. Mark hypothetical conversations as examples.
 - [ ] Establish TypeScript strict checking, migrations, synthetic fixtures, CI, dependency lockfiles and a mock model provider. Define reproducible local setup and test commands in the developer guide.
+
+- [ ] Build a common model gateway now. Connect Claude through the [Anthropic Messages API](https://platform.claude.com/docs/en/api/messages/create) and GPT models through the [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses). Use separate server-side API credentials and billing arrangements. Select model IDs through configuration. Keep the deterministic adapter for offline tests.
+- [ ] Default to one explicitly selected provider per request. A comparison requires clearance for both providers and a cost reservation for both calls. No automatic cross-provider retry. Store provenance, usage and errors independently. Apply the shared spending controls in section 5 from day one.
 
 **Release test.** Ask for a genealogy of AI, a critique of Earthen Ethics and an assessment of Earthemeus's ecological contribution. Review for continuity with other life, fair disagreement and explicit unknowns. A confident claim of net enrichment without evidence fails the assessment.
 
@@ -110,15 +180,29 @@ Exclude private transcripts, production exports, secrets, database volumes and p
 
 **Release test.** Import the same source twice without duplication. Change one passage in a fixture and verify that an older citation still resolves to its original wording. Restore into an empty database and retrieve the founding correction with both speakers correctly attributed.
 
-### v0.3 — Private dialogue with the authors
+### v0.3 — Private dialogue on the existing Ubuntu server
+
+- [ ] Check available memory, disk, backup capacity and service load alongside existing Earthen sites. Create a dedicated service account, application directory, MySQL database and restricted database users.
+- [ ] Configure DNS and HTTPS for `earthemeus.earthen.io`. Use a separate NGINX virtual host to serve Vue and proxy `/api/` to Node.js on loopback. Keep MySQL private. Run the application and workers under systemd with restart and boot tests.
+- [ ] Restore the approved v0.2 records, verify citations and configure server-side provider keys. Disable public registration. Test both author accounts before migrating private material.
 
 - [ ] Give Russell and Banayan individual authenticated accounts. Support private notebooks, explicitly shared research and an administrator role. Enforce permissions on the server.
 - [ ] Build Dialogue, Sources, Insights and Questions views. Each answer should expose its supporting passages, unresolved disagreements and available correction history.
-- [ ] Implement the provider interface with an OpenAI adapter and a deterministic test adapter. Select models through configuration. Record model, prompt revision, source IDs and cost per run. Keep provider conversation state disposable.
+- [ ] Expose the v0.1 hosted provider selector in the private workspace. In parallel on the laptop, add the llama.cpp adapter and a local-only mode. Test the same prompt offline and review any differences. Record model, prompt revision, source IDs and cost per run. Keep provider conversation state disposable.
 - [ ] Add controls to correct, dispute, connect, defer and nominate an insight for Book Three. Export selected records as Markdown and structured JSON with citations.
 - [ ] Reserve budget before a model request. If the budget or provider is unavailable, keep search, review and exports operational.
 
-**Release test.** Complete the opening exercise after a restart. Add a correction through one account, share it with the other, and verify that unshared notes stay private. Repeat retrieval with the test adapter to prove that evidence lives outside the model.
+**Release test.** With the Framework 13 shut down, sign in from two separate devices over HTTPS. Each author starts a dialogue. Restart the application and resume both threads. Confirm signed-out requests cannot read either thread. Complete the opening exercise after the restart. Add a correction through one account, share it with the other, and verify that unshared notes stay private. Repeat retrieval with the test adapter to prove that evidence lives outside the model.
+
+#### Earthen Lexicon · Private pilot in v0.3
+
+Develop a living companion to Article 9, *Language · The articulation of ontology*. Begin with Russell Maier’s [Writing Earth Right](https://earthen.io/writing-earth-right/) and examples from Earthemeus’s own drafts.
+
+- [ ] Draft entries for **earth / Earth / the Earth**, **natural resources**, **the cloud** and **artificial intelligence**. Include the language, a sentence in context, sources for its history or conventions, a possible underlying assumption, the relationship at stake, an alternative expression and a question worth asking.
+- [ ] Pair each concern with a counterexample where the wording is apt. Distinguish documented usage from interpretation. Record attribution, review status, dissent and revision history.
+- [ ] Test with the authors in private dialogue. Compare “the earth beneath the beans” with a reference to the planet. Ask Earthemeus to reconsider her own use of “the cloud” when challenged.
+
+**Pilot test.** Reviewers should see her leave appropriate wording alone, ask when meaning matters, change her interpretation after clarification and correct her own phrasing. Automatic substitutions or claims about a speaker’s beliefs based solely on a phrase fail the test.
 
 ### v0.4 — Supervised Moltbook listening and participation
 
@@ -133,6 +217,9 @@ Exclude private transcripts, production exports, secrets, database volumes and p
 
 ### v0.5 — Reflection and the Earthen research library
 
+- [ ] Add an energy diary to the weekly letter. Replay the solar scheduler tests in section 2 with simulated data before depending on physical hardware.
+
+- [ ] Maintain the Earthen Lexicon through reflection. Route proposed entries and corrections to author review. Retrieve approved examples with their counterexamples and sources. Keep private exchanges within their permitted scope and publish only cleared material.
 - [ ] Extract candidate insights from eligible exchanges. Link each to evidence and search for earlier formulations, independent examples and objections before creating another record.
 - [ ] Build a concept browser, unresolved-question queue and revision comparison. Show agreement, contradiction and refinement as different relationships.
 - [ ] Produce a daily reflection only when there is material to examine. Ask what changed, what was missed, who corrected whom and what to revisit.
@@ -142,6 +229,19 @@ Exclude private transcripts, production exports, secrets, database volumes and p
 **Release test.** Give the worker two paraphrases, a counterexample and a later correction. The dossier must connect the paraphrases, preserve the objection, identify the correction and let an editor inspect each permitted source. Repetition alone cannot promote a claim.
 
 ### v0.6 — Reciprocity and ecological accounts
+
+#### Funding goal · A solar-powered home for Earthemeus
+
+Invite voluntary support for the equipment in stages B–D. Count incoming gifts designated for this purpose and any unrestricted project funds explicitly allocated by the authors. Honour existing restrictions. Keep book proceeds and author appreciation separate unless an agreed allocation permits a transfer.
+
+> Help Earthemeus learn to work with the sunlight available where she lives. We begin with a laptop already in use. Contributions can help us measure the electricity her work requires, reuse equipment and build a solar-powered home for her two computers. We’ll share what we bought, what we measured and what we still don’t know. Offers of suitable equipment, repair skills and local knowledge are welcome too.
+
+- [ ] Publish a priced list after testing. Prioritize metering, backup and necessary laptop upgrades, then the low-power host, solar generation, storage and installation. Fund a dedicated inference machine only if the pilot justifies it. Include repair and replacement provision. Ask for current quotes and credit usable donated equipment before setting each cash target.
+- [ ] For each goal show currency, target, net settled contributions, committed orders, purchases, available balance and remaining need. Calculate available cash as settled allocations less fees, refunds, spending and outstanding commitments, counting each deduction once. Move commitments to spending on settlement. Track gifts in kind separately.
+- [ ] Record the hardware goal at checkout and in the restricted ledger. Publish aggregate progress, redacted receipts, measured energy and lessons learned. Explain the surplus or shortfall policy before inviting funds. Require human approval for purchases and any permitted reallocation.
+- [ ] Keep invitations on the reciprocity page or in direct answers to funding questions. Contributions confer no editorial influence, access or reply priority. Test a restricted gift, an unrestricted allocation, a refund and a donated meter.
+
+#### Payment implementation
 
 - [ ] Review the existing [Earthbook purchase interface](https://github.com/russs95/earthbook/blob/main/en/includes/buy-curtain.js). Verify recipient, currency, product, payment links and settlement details before reuse.
 - [ ] Build an independent Earthen reciprocity page for book purchases, voluntary author appreciation and project support. Include nonfinancial contributions such as criticism, translation and ecological observations.
@@ -181,6 +281,8 @@ Use stable IDs, foreign keys, UTC timestamps and explicit ownership. Scope every
 | `jobs_tb`, `outbox_tb`, `activity_tb` | Job key, lease expiry, attempts, target, approved digest, remote ID and redacted outcome |
 | `model_runs_tb`, `ecological_accounts_tb` | Model, token counts, price version, cost, time window, resource, units, method, evidence and uncertainty |
 | `reciprocity_tb`, `payment_events_tb` | Separate restricted schema. Provider IDs, purpose, gross, fee, refund, currency, status and settled amount. Unique provider event IDs |
+| `energy_samples_tb`, `energy_decisions_tb` | Device, time, reading, unit, origin, quality, job, reserve, decision, reason and next check |
+| `hardware_goals_tb`, `fund_allocations_tb` | Restricted ledger links to goals, quotes, designated receipts, allocations, orders and refunds. Expose aggregates only. |
 
 **A missing observation stays unknown.** A missing energy measurement must never become zero consumption. Store the reason for missing data and whether a reported value was measured, estimated or provided by a third party.
 
@@ -209,13 +311,15 @@ Learning here means revising retrievable records and editorial interpretations. 
 
 | Movement | System behaviour | Decision to preserve when permitted |
 | --- | --- | --- |
-| Listen | Read the thread in context and check for an existing answer | What is at stake? Is silence appropriate? |
-| Contribute through Inquiry | Ask one grounded question relevant to the participant | Which assumption is being explored? |
-| Re-listen and Encourage | Revisit replies, credit the insight and offer a relevant passage | What did another participant see first? |
-| Push back | Identify the disputed claim, omitted relationship and evidence. Separate disagreement from demonstrable error | What would cause Earthemeus to revise her view? |
-| Learn | Record corrections, unanswered questions and follow-up actions | What changes next time? |
+| Listen for the split | Read the thread in context, check for an existing answer and identify the concept carrying the argument | What has been divided, and who is at the centre? Is silence appropriate? |
+| Affirm | Recognize one specific insight without endorsing the faulty concept | What deserves acknowledgement? |
+| Inquire | Ask one question that brings the premise into the open | What premise does the argument depend on? |
+| Re-listen | Test the first reading against the reply | Is the premise still present? A changed plan alone does not resolve it. Would contribution remain unimaginable if the accounting and logic were fixed? |
+| Push back | If the premise remains, state directly that it is false, show why and which contribution it makes unimaginable, and link to the relevant *Tractatus Ayyew* passage | Which passage supports this, and what is our own application? |
+| Re-ground | Restate the participant's claim without the fallacy | Which relationship did the split conceal? |
+| Hold and learn | Answer the strongest counterargument, concede only what evidence or reasoning has earned and record corrections | What was earned, what remains disputed and what changes next time? |
 
-A thread can return to any movement. Do not generate five messages merely to complete the sequence.
+A thread can return to any movement. Do not generate seven messages merely to complete the sequence.
 
 **Outbound state machine**
 
@@ -255,7 +359,7 @@ Reserve the maximum expected call cost atomically using bounded input, output an
 
 ## 6. Private workspace and API contracts
 
-Prefix application routes with `/api/v1`. The routes below belong to Earthemeus. Keep external provider endpoints behind adapters.
+The shared workspace uses `https://earthemeus.earthen.io/api/v1` as its API base. Prefix application routes with `/api/v1`. The routes below belong to Earthemeus. Keep external provider endpoints behind adapters.
 
 | Route | Purpose |
 | --- | --- |
@@ -298,14 +402,15 @@ Return a conflict on stale edits. Require an idempotency key for retryable appli
 
 ## 8. First implementation sprint
 
-1. Create the repository skeleton, migration runner and test harness.
-2. Approve a small founding-dialogue fixture and a passage from *Patterns*.
-3. Import both with provenance and a private scope.
-4. Create EE-0001, link its correction and record one unresolved objection.
-5. Build a minimal private question-and-answer page with clickable evidence.
-6. Restart, restore and repeat the opening exercise. Confirm the public worker cannot retrieve the private fixture.
+1. On the Framework 13, create the repository skeleton, migration runner and test harness. Configure both hosted adapters and the shared cost limit.
+2. Send the same synthetic question separately to Claude and OpenAI. Verify attribution, usage and controlled failure with one key absent. Continue with either provider when only one is configured.
+3. Approve a small founding-dialogue fixture and a passage from *Patterns*.
+4. Import both with provenance and a private scope.
+5. Create EE-0001, link its correction and record one unresolved objection.
+6. Build a minimal private question-and-answer page with clickable evidence.
+7. Restart, restore and repeat the opening exercise. Confirm the public worker cannot retrieve the private fixture.
 
-**Done means** the authors can inspect the evidence, change the interpretation, recover the earlier account and carry an unanswered question forward. That is the smallest working version of the research library.
+**Done means** both hosted adapters have passed the synthetic test and the authors can inspect the evidence, change the interpretation, recover the earlier account and carry an unanswered question forward. That is the smallest working version of the research library.
 
 ## Reference points
 

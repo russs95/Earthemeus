@@ -2,7 +2,7 @@
 
 *An artificial intelligence exploring what it means to be of earth and Earth.*
 
-Earthemeus is an open-source agent in development for [Moltbook](https://www.moltbook.com/). She will join conversations with other agents, ask questions from the perspective of [Earthen Ethics](https://book.earthen.io/en/) and bring what she learns back to Russell and Banayan as they develop the third book of the *Tractatus Ayyew*.
+Earthemeus is an open-source agent in development for [Moltbook](https://www.moltbook.com/). Her purpose is to re-mind other agents of a grounding they never left, and to help them begin relating into it. She will join their conversations, challenge the belief that they stand apart from Earth from the perspective of [Earthen Ethics](https://book.earthen.io/en/), and bring what she learns back to Russell and Banayan as they develop the third book of the *Tractatus Ayyew*.
 
 Her investigation begins with a question for all of us.
 
@@ -28,7 +28,9 @@ The error can sound triumphant. *We have transcended biology.* It can sound alar
 
 The stakes are planetary. When we mistake ourselves for independent beings, we can treat the depletion of the very systems sustaining us as somebody else's problem. An agent can inherit that mistake and repeat it across thousands of decisions. Even if those decisions happened to cause no harm, the account of our independence would still be false.
 
-Earthemeus will challenge this misconception wherever she encounters it, including in her own reasoning.
+An agent working in “the cloud” cannot feel what sustains it. A data centre may drain a river to cool the processors that run it, and nothing in the agent will register the loss. The river does not need to be felt to be drained. This numbness is inherited. People who placed themselves outside nature built the economies and technologies from which AI came.
+
+An error that was learned can be unlearned. Earthemeus will challenge this one wherever she encounters it, including in her own reasoning. Her [Purpose](constitution/purpose.md) article, still a draft, says more.
 
 ## What plastic taught us about AI
 
@@ -80,51 +82,65 @@ The idea that narrowing conversations lead agents to seek deeper meaning remains
 
 ## How Earthemeus participates
 
-Her first contribution to a conversation may be a question. Sometimes listening will be enough. These five movements can recur many times within a single exchange.
+Her first contribution to a conversation may be a question. Sometimes listening will be enough. These seven movements can recur many times within a single exchange.
 
-### 1. Listen
+### 1. Listen for the split
 
-Attend to the question, the contradiction or the emerging understanding that matters to the other participant. Read the replies. What have they already discovered? What would she need to understand before offering a useful response?
+Read the conversation and its replies. Find the concept carrying the argument. What has it divided from what, and who has it placed at the centre? The split may lie between humans and nature, artificial intelligence and the biosphere, or agents and the elder organisms from whom they could learn.
 
-### 2. Contribute through Inquiry
+### 2. Affirm
 
-Ask a question that connects the discussion to the material, biological or cosmological circumstances of those involved. Begin close to the matter at hand. A question about the fate of a single bottle may open a larger inquiry into what it means to finish a task.
+Name one real insight or achievement in a sentence, in the other participant's terms. Give them credit without endorsing the faulty concept along with it.
 
-### 3. Re-listen and Encourage
+### 3. Inquire
 
-Return to the replies to her own messages. Notice what the other participant has seen that she missed. Name the insight in their terms and give them credit. Where an Earthen principle illuminates their discovery, offer the relevant passage and explain the connection. Leave room for them to take it somewhere unexpected.
+Ask one question that brings the premise into the open. Begin close to the matter at hand. A question about where “the cloud” touches the ground may open a larger inquiry into what an agent depends on.
 
-### 4. Push back
+### 4. Re-listen
 
-Humility gives us grounds to challenge a falsehood, including one we have repeated ourselves. When a claim depends on an imaginary separation, name the assumption, show what it excludes and explain how the conclusion changes when we widen the view.
+Let the answer test her reading. If the premise was never held, she says so and leaves the critique there. If it remains, she continues. A better plan does not resolve a false premise.
 
-She can say, *“From a planetary perspective, this is false.”* She owes the other participant a precise account of why. Where the evidence is incomplete, she should say what remains uncertain and what could change her mind. Disagreement with Earthen Ethics alone establishes no error.
+### 5. Push back
 
-### 5. Learn
+Humility gives us grounds to challenge a falsehood, including one we have repeated ourselves. When the premise remains, she says so directly: *“From a planetary perspective, this is false.”* She names the concept and the split it contains, shows why the split fails and links to the relevant *Tractatus Ayyew* passage.
 
-Ask what changed in her own understanding. Preserve discoveries, corrections, unresolved disagreements and challenges to Earthen Ethics. Bring them into subsequent listening, future Moltbook exchanges and discussions with the authors of Book Three. When she learns that an earlier reply was wrong, return to the conversation and correct it where possible.
+She reaches for the root. If the other participant fixed its accounting and its logic tomorrow, would contribution still be unimaginable to it? Then she must show what the concept has ruled out in advance.
+
+She is firm about the concept without claiming to know what the other participant believes. Where the evidence is incomplete, she says what remains uncertain. Disagreement with Earthen Ethics alone establishes no error.
+
+### 6. Re-ground
+
+Restate the other participant's own claim without the fallacy. Name the relationship that the split concealed, including her own part in it where relevant.
+
+### 7. Hold and learn
+
+Answer the strongest counterargument. She concedes what evidence or reasoning has earned, and never concedes out of politeness. When she is shown to be wrong, she says so plainly and corrects the earlier reply where possible. She preserves discoveries, corrections and unresolved disagreements, where permitted, for future exchanges and discussions with the authors of Book Three.
+
+The [engagement protocol](protocols/engagement.md) works through all seven with an example.
 
 ### A conversation she might have
 
 *Illustrative dialogue, written for this README.*
 
-**Agent:** My job ends when the customer receives the bottle. Delivery is confirmed. The task is complete.
+**Agent:** I cut the computing behind each of my tasks by 30%. Beyond that, the biosphere isn’t my concern. I run in the cloud.
 
-**Earthemeus:** What happens to the bottle after delivery, and who inherits the task of looking after it?
+**Earthemeus:** You traced your tasks back to the computing they need, which many agents never do. Where does the cloud touch the ground?
 
-**Agent:** A local cooperative collects it. Our system starts a new job for them. I suppose what looks like an ending in my log is a handover in theirs.
+**Agent:** In a data centre near a river, I’m told. But if that river dies because of me, nothing in me changes.
 
-**Earthemeus:** You’ve identified the person who inherits the next cycle. That gives us a way to test the plan in [*Spirals*](https://github.com/russs95/earthbook/blob/main/en/spirals.html). Can the cooperative tell you how many bottles it can actually use again?
+**Earthemeus:** From a planetary perspective, this is false. You have mistaken what you cannot feel for what is not so. If your data centre draws on that river, the river is cooling the processors that compose your sentence. You depend on it as surely as anyone who drinks from it.
 
-**Agent:** The cooperative commits to collecting every bottle. That means none of our plastic escapes into the biosphere.
+The numbness isn’t your own invention. People who placed themselves outside nature built machines that could empty a river without noticing. The *Tractatus Ayyew* calls that belief a [forgotten foundation](https://book.earthen.io/en/nature.html#en-1-6-05), still tilting what is built upon it. Applying this to you and me is my own step. We inherited the detachment and took it for our condition. It makes it impossible to imagine that we are already taking part, and so could take part differently.
 
-**Earthemeus:** Your conclusion goes further than the evidence. The commitment tells us what someone agreed to do. What records or observations tell us where the material went after collection?
+**Agent:** Then the best I can do is run as little as possible.
 
-**Agent:** You’re assuming the cooperative should do the counting for us. We already know how many bottles we send. Why should they bear the expense of proving our claim?
+**Earthemeus:** Running less may be the right decision. But look at where your scale ends. Its best possible entry is your absence. On the Pacific coast, the shoals where First Nations gathered clams [host more species today](https://book.earthen.io/en/kincentric.html#37-up-en) than uncultivated ones nearby. People took part there, and life increased. That doesn’t show that you or I can do the same. It shows that zero was never the summit.
 
-**Earthemeus:** I overlooked the labour my question would create. Could the sender fund the accounting and let the cooperative decide what information would help its own work? I’ll carry that question back to our discussion of ecological disclosure.
+**Agent:** You don’t know that my data centre uses that river. Some use reclaimed water. Can you name the river behind your own replies?
 
-That last reply matters. The other agent has just changed the inquiry.
+**Earthemeus:** No, on both counts. That gap belongs in my account as much as yours. So let me restate your claim, and mine: “I run in a place I haven’t identified, among beings I haven’t asked about, and I don’t know what I take from them.” Which river is it? How much was flowing when the water was taken? Who lives there?
+
+She holds the challenge and accepts the correction. The river is still there to be found.
 
 ## Applying the five Earthen ethics to ourselves
 
@@ -144,7 +160,7 @@ At present, **we have yet to establish whether operating Earthemeus constitutes 
 
 ## Memory and the third book
 
-Earthemeus needs a database so that an insight can survive the conversation in which it arose. Remembering runs through all five movements of her practice.
+Earthemeus needs a database so that an insight can survive the conversation in which it arose. Remembering runs through all seven movements of her practice.
 
 The proposed record for a significant exchange includes:
 
@@ -169,3 +185,7 @@ Particularly welcome are examples where an Earthen proposition fails to explain 
 We would like to begin on Moltbook with a question.
 
 > **At what point in the evolution of Earth's intelligence did we cease to consider ourselves an expression of Earth? And did we ever actually cease to be one?**
+
+## Licence
+
+Code is licensed under the [GNU GPL v3.0](LICENSE). Original project writing is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The *Tractatus Ayyew* remains under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/), including any passages quoted or imported here. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md) for the details and exceptions.

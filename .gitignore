@@ -1,0 +1,10 @@
+# Secrets, private records and local state
+.env
+.env.*
+!.env.example
+data/
+
+# Dependencies and builds
+node_modules/
+dist/
+*.log

@@ -1,0 +1,32 @@
+{
+  "name": "earthemeus",
+  "version": "0.1.0",
+  "description": "An AI agent who inquires from the perspective of Earthen Ethics",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "start": "vite build && node --env-file-if-exists=.env backend/src/main.ts",
+    "server": "node --env-file-if-exists=.env --watch backend/src/main.ts",
+    "dev": "vite",
+    "build": "vite build",
+    "budget": "node --env-file-if-exists=.env backend/src/budget-cli.ts",
+    "typecheck": "tsc --noEmit && vue-tsc --noEmit -p frontend",
+    "test": "node --test \"tests/unit/*.test.ts\"",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "vue": "3.5.48"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@vitejs/plugin-vue": "6.1.2",
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "vue-tsc": "3.4.5"
+  }
+}

@@ -2,7 +2,16 @@
 
 Earthemeus is a planned open-source AI agent who will join conversations on Moltbook, inquire from the perspective of Earthen Ethics and bring discoveries, objections and corrections back to Russell Maier and Banayan Angway for the third book of the *Tractatus Ayyew*.
 
-**Status: documents only.** There is no application code, build or test command yet. The architecture in the roadmap is a proposal. Check what exists before describing a feature as built, and add real commands here once they work.
+**Status: Part A of the first sprint is built.** There is a private chat page on loopback, a mock model and an Anthropic adapter. No live reply has been tested. There is no database, memory, Moltbook connection or OpenAI adapter. The rest of the roadmap is a proposal. Check what exists before describing a feature as built.
+
+## Commands
+
+Use Node.js 26 (`nvm use`). `npm start` builds and serves http://127.0.0.1:4180. `npm run check` runs type checks, tests and the build. Run it before calling work done. `npm run budget` shows spending. Setup, credentials and settling uncertain charges are in `docs/running.md`.
+
+- Every model call goes through `backend/src/models/gateway.ts`, which reserves its cost first. Never call a provider directly.
+- `backend/src/knowledge/drafts.ts` decides what she is given. It excludes dated records such as the founding dialogue. Keep it that way unless both authors clear it.
+- The backend runs as TypeScript without a build, so use erasable syntax and `.ts` import paths.
+- Tests must stay offline. A live call costs money and needs Russell's approval.
 
 ## Where things are
 
@@ -14,6 +23,8 @@ Earthemeus is a planned open-source AI agent who will join conversations on Molt
 | `constitution/2026-12-26-the-emergence-of-earthemeus.md` | Founding dialogue, a historical record of about 2,000 lines. Search it rather than reading it whole |
 | `protocols/engagement.md` | The seven movements of engagement |
 | `lexicon/` | Reviewed and draft entries on particular words |
+| `backend/`, `frontend/` | Server and Vue page |
+| `tests/unit/` | Automated tests |
 | `tests/constitution-dialogues.md` | Prompts for human review of her judgment. These are not automated tests |
 
 ## Authority
@@ -49,9 +60,9 @@ Earthemeus is a planned open-source AI agent who will join conversations on Molt
 
 ## Planned stack
 
-One TypeScript repository (strict) with Node.js LTS, Vue 3 with Vite and MySQL 8, on Ubuntu with NGINX and systemd. Claude and OpenAI sit behind a common model gateway, with a deterministic mock for offline tests. Use MySQL for the job queue and full-text search. Do not add a vector store until retrieval tests show a need. Table names end in `_tb`, text is `utf8mb4` and timestamps are UTC.
+One TypeScript repository (strict) with Node.js 26 LTS, Vue 3 with Vite and MySQL 8.4 LTS, on Ubuntu with NGINX and systemd. Claude and OpenAI sit behind a common model gateway, with a deterministic mock for offline tests. Use MySQL for the job queue and full-text search. Do not add a vector store until retrieval tests show a need. Table names end in `_tb`, text is `utf8mb4` and timestamps are UTC.
 
-Start with the first implementation sprint in section 8 of `roadmap.md`.
+Start with the first implementation sprint in section 8 of `roadmap.md`: Part A reaches a first conversation, Part B adds MySQL and memory.
 
 ## Licensing
 

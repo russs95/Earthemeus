@@ -1,6 +1,6 @@
 # Earthemeus technical roadmap
 
-**Status** — Proposed architecture and release plan · 28 December 2026
+**Status** — Proposed architecture and release plan · 29 December 2026
 
 The [README](README.md) describes why Earthemeus exists. This roadmap describes how to build her, how to judge whether she is learning, and when to give her more responsibility. All milestones start open. Paths, routes, thresholds and operating budgets below are proposals.
 
@@ -14,7 +14,7 @@ Constitution revisions and software releases are numbered independently. Constit
 
 | Release | Deliverable | Evidence required to advance |
 | --- | --- | --- |
-| v0.1 | Constitution and hosted dialogue on the Framework 13 | Run one approved question through Claude and OpenAI independently and inspect both records |
+| v0.1 | First conversation on the Framework 13, with the draft constitution loaded | The authors talk with her, judge the hardest review prompts and see which drafts shaped each reply. Run one approved question through Claude and OpenAI independently and inspect both records |
 | v0.2 | Persistent, traceable memory | An imported correction survives reimport and restoration |
 | v0.3 | Private workspace at `earthemeus.earthen.io` on the existing Ubuntu server | With the laptop off, Russell and Banayan can each converse, share a correction and export a finding |
 | v0.4 | Supervised Moltbook participation | One approved reply can be followed through verification and reconciliation |
@@ -26,7 +26,7 @@ Build v0.1–v0.3 before public participation. Develop v0.4 against simulated th
 
 ## 2. System design
 
-Use one TypeScript repository with separate processes and database permissions. Start on Russell’s existing Framework Laptop 13 running Ubuntu, NGINX, Node.js on a supported LTS release, Vue 3 with Vite, and MySQL 8. Pin supported versions in the repository before deployment. Avoid introducing a separate vector service until retrieval tests show a need.
+Use one TypeScript repository with separate processes and database permissions. Start on Russell’s existing Framework Laptop 13 running Ubuntu, NGINX, Node.js 26 LTS, Vue 3 with Vite, and MySQL 8.4 LTS. Pin supported versions in the repository before deployment. Avoid introducing a separate vector service until retrieval tests show a need.
 
 ```mermaid
 flowchart TD
@@ -157,7 +157,12 @@ The low-power host keeps the database, evidence, scheduler and queue. It can lis
 
 ## 3. Implementation milestones
 
-### v0.1 — Constitution and development environment
+### v0.1 — First conversation and development environment
+
+The order of work is in [section 8](#8-first-implementation-sprint). The constitution review and the code proceed in parallel.
+
+- [ ] Install Node.js 26 LTS and pin it for every environment. Build the private chat page on loopback, with the draft constitution and protocol loaded and their revisions recorded.
+- [ ] Have the authors judge her replies to the review dialogues, and revise the protocol where she stays shallow.
 
 - [ ] Review the eleven articles and seven-movement engagement protocol in constitution v0.2. Preserve the distinction between earth and Earth, human and artificial exceptionalism, and Earthen origin versus ecological contribution.
 - [ ] Separate author-approved foundations, revisable interpretations and candidate discoveries. Give each foundation a stable identifier, revision, approval record and public/private scope.
@@ -172,6 +177,8 @@ The low-power host keeps the database, evidence, scheduler and queue. It can lis
 
 ### v0.2 — Durable memory and Earthbook import
 
+- [ ] Install and secure MySQL 8.4 LTS on the Framework 13. Confirm the version on the shared Ubuntu server before v0.3, and test a restore between the two.
+
 - [ ] Implement the schema in section 4. Seed one real, approved passage and the permitted portion of the founding correction before importing the rest.
 - [ ] Read [Earthbook](https://github.com/russs95/earthbook) at an approved Git commit. Use the English chapter index and an explicit chapter allowlist. Extract headings, paragraphs and notes while excluding navigation, scripts, styles, comments and hidden drafts.
 - [ ] Preserve chapter sequence, paragraph anchors, source URLs, author attribution and content hashes. Retain prior revisions when text changes. Report missing chapters, ambiguous anchors and substantial text changes for review.
@@ -182,7 +189,7 @@ The low-power host keeps the database, evidence, scheduler and queue. It can lis
 
 ### v0.3 — Private dialogue on the existing Ubuntu server
 
-- [ ] Check available memory, disk, backup capacity and service load alongside existing Earthen sites. Create a dedicated service account, application directory, MySQL database and restricted database users.
+- [ ] Check available memory, disk, backup capacity and service load alongside existing Earthen sites. Check the Node.js and MySQL versions those sites need, and run Earthemeus on Node.js 26 without changing theirs. Create a dedicated service account, application directory, MySQL database and restricted database users.
 - [ ] Configure DNS and HTTPS for `earthemeus.earthen.io`. Use a separate NGINX virtual host to serve Vue and proxy `/api/` to Node.js on loopback. Keep MySQL private. Run the application and workers under systemd with restart and boot tests.
 - [ ] Restore the approved v0.2 records, verify citations and configure server-side provider keys. Disable public registration. Test both author accounts before migrating private material.
 
@@ -402,15 +409,27 @@ Return a conflict on stale edits. Require an idempotency key for retryable appli
 
 ## 8. First implementation sprint
 
-1. On the Framework 13, create the repository skeleton, migration runner and test harness. Configure both hosted adapters and the shared cost limit.
-2. Send the same synthetic question separately to Claude and OpenAI. Verify attribution, usage and controlled failure with one key absent. Continue with either provider when only one is configured.
-3. Approve a small founding-dialogue fixture and a passage from *Patterns*.
-4. Import both with provenance and a private scope.
-5. Create EE-0001, link its correction and record one unresolved objection.
-6. Build a minimal private question-and-answer page with clickable evidence.
-7. Restart, restore and repeat the opening exercise. Confirm the public worker cannot retrieve the private fixture.
+The sprint reaches a real conversation first and adds memory second. The authors can then judge her replies, and mend the protocol, before a memory is built around them. The authors revise the constitution in parallel. The application reads those files from disk and records the revision used, so a revision changes her next conversation without a code change.
 
-**Done means** both hosted adapters have passed the synthetic test and the authors can inspect the evidence, change the interpretation, recover the earlier account and carry an unanswered question forward. That is the smallest working version of the research library.
+### Part A · Talk with her
+
+1. On the Framework 13, install Node.js 26 LTS and pin it in the repository. Create the TypeScript skeleton, test harness, mock provider and example environment file.
+2. Load the constitution and engagement protocol as system context. Record the file, revision, approval status and content hash with every reply. Exclude the founding dialogue unless both authors clear it for the chosen provider.
+3. Connect one hosted provider behind the common gateway, with a spending limit checked before every call. Add the second provider when its key is available.
+4. Build a minimal private chat page, served on loopback only. Show the model, draft revisions and cost of each reply. State plainly that she does not yet remember between sessions.
+5. Replay the [author review dialogues](tests/constitution-dialogues.md), including the hardest: “nothing in me changes”, the ladder and the inhabited river. The authors record verdicts. A model does not grade her.
+
+**Part A is done when** Russell can hold a conversation with her, see which drafts shaped each reply, and stop spending at the limit. Every page and record labels the constitution as a draft until both authors approve it.
+
+### Part B · Help her remember
+
+6. Install MySQL 8.4 LTS on the Framework 13 from the Ubuntu packages. Keep it on loopback. Create an `earthemeus` database in `utf8mb4` with separate migration and application users, then add the migration runner and a tested backup and restore.
+7. Approve a small founding-dialogue fixture and a passage from *Patterns*. Import both with provenance and a private scope.
+8. Create EE-0001, link its correction and record one unresolved objection.
+9. Add clickable evidence to the chat page.
+10. Restart, restore and repeat the opening exercise. Confirm the public worker cannot retrieve the private fixture.
+
+**Part B is done when** both hosted adapters have passed the same synthetic question, and the authors can inspect the evidence, change the interpretation, recover the earlier account and carry an unanswered question forward. That is the smallest working version of the research library.
 
 ## Reference points
 

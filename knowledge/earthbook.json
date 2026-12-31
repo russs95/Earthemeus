@@ -1,0 +1,91 @@
+{
+  "source": {
+    "slug": "tractatus-ayyew",
+    "kind": "book",
+    "scope": "public",
+    "title": "Tractatus Ayyew",
+    "authors": "Russell Maier and Banayan Angway",
+    "rights": "CC BY-ND 4.0. Attribute, link to the passage and leave the text unaltered.",
+    "url": "https://book.earthen.io/en/"
+  },
+  "repository": "russs95/earthbook",
+  "commit": "518d02997e869b5e5e1ed3de905dcf561f7e5a16",
+  "approved_by": ["Russell Maier", "Banayan Angway"],
+  "chapters": [
+    {
+      "file": "preamble.html",
+      "title": "Preamble",
+      "sha256": "8bfe6d98eb03ac94aa59662416c75d9fe17727f73f74658bc1039149a89da6ed"
+    },
+    {
+      "file": "epigraph-1.html",
+      "title": "Epigraph – Book One",
+      "sha256": "0222ced583a0fac013bdca241b3c19c06b24ab348c86b700c74aeb9f638cca9e"
+    },
+    {
+      "file": "preface.html",
+      "title": "Preface",
+      "sha256": "5870840afc34e41bbbd57d740f009aeffbbe17a662920bf1816c870ab6279f33"
+    },
+    {
+      "file": "imagine.html",
+      "title": "Imagine",
+      "sha256": "4c77f1c910fcbd1394d3684784e321dffd1c52c8833fb0c247d6531ea579b606"
+    },
+    {
+      "file": "plastic1.html",
+      "title": "Plastic 1.0",
+      "sha256": "45d1eae0be14e2e1e62aa6938cae2615ddfce639b2a902d7406b11c421eb9517"
+    },
+    {
+      "file": "stellar.html",
+      "title": "A Stellar Story",
+      "sha256": "29219a80502257434864f35f85f45819d9e80e51f7850b80a3100be8a136ae45"
+    },
+    {
+      "file": "patterns.html",
+      "title": "Patterns of Process",
+      "sha256": "59ec7aaf001afc00814acb1db914393573b2f5e531d5269aa061717f1f4b821c"
+    },
+    {
+      "file": "kincentric.html",
+      "title": "Kindred Relations",
+      "sha256": "27409e3e21607e9ce3aad38be7af05178156001564c78d419a3b460afdd50c57"
+    },
+    {
+      "file": "nature.html",
+      "title": "Nature's Fallacy",
+      "sha256": "b8a52a06c65bfc56ce288defd528ee0f6b911026db4b38befc8ad9bdeacee5ce"
+    },
+    {
+      "file": "earthen.html",
+      "title": "The Earthen Ways",
+      "sha256": "fdcaa023c97eea0af8580539639c3fe487ed29a985bd401bef34dfbf11c79d15"
+    },
+    {
+      "file": "spirals.html",
+      "title": "Cycles that Spiral",
+      "sha256": "c97962da19905d45ddef01972551ca6599adcab21839d07ff66667dd3c75af31"
+    },
+    {
+      "file": "energy.html",
+      "title": "The Salmon's Spin",
+      "sha256": "72c070a371e3b17ce697376f6f0da465032a5a6ab1b05ac2df97b367da701e4c"
+    },
+    {
+      "file": "matter.html",
+      "title": "The Manner of the Mollusk",
+      "sha256": "2094c107d57856d73271b3723d50c0cbd4845c9c3cab2164030dbc5251301085"
+    },
+    {
+      "file": "diversification.html",
+      "title": "The Polyp's Process",
+      "sha256": "199707b6dab29c0a74a508e18521ec9e2cedc422f7740f67e5518b5a6630ecbb"
+    },
+    {
+      "file": "awareness.html",
+      "title": "The Mycorrhizals' Means",
+      "sha256": "7f6d9309926ec4a7763c72005d1e8d879fa48e5ee2bbddcff4dbeab4a10d4919"
+    }
+  ]
+}

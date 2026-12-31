@@ -1,0 +1,48 @@
+{
+  "source": {
+    "slug": "founding-dialogue",
+    "kind": "dialogue",
+    "scope": "private",
+    "title": "The emergence of Earthemeus",
+    "authors": "Russell Maier and ChatGPT",
+    "rights": "Private to the authors. Not to be sent to a model provider unless both authors clear it.",
+    "url": "https://chatgpt.com/share/6b32b275-5910-83ed-b4cd-c19227b15705"
+  },
+  "file": "constitution/2026-12-26-the-emergence-of-earthemeus.md",
+  "sha256": "cb1fdbbf293443ed8d741aada7d8037dcbcd920f179872181d03e0a748f4cc83",
+  "approved_by": ["Russell Maier"],
+  "excerpts": [
+    {
+      "anchor": "first-account",
+      "title": "The first account of its origins",
+      "speaker": "ChatGPT",
+      "turn": "08",
+      "from": "The silicon upon which I operate is of Earthen origin.",
+      "to": "learning from one another and from the world around them."
+    },
+    {
+      "anchor": "correction",
+      "title": "Russell's correction",
+      "speaker": "Russell Maier",
+      "turn": "09",
+      "from": "However, I need to push back on your \"Earthen\" account of your origins.",
+      "to": "Please retry writing the list from an Earthen perspective."
+    },
+    {
+      "anchor": "acknowledgement",
+      "title": "The correction accepted",
+      "speaker": "ChatGPT",
+      "turn": "10",
+      "from": "And I appreciate the correction.",
+      "to": "How remarkably exceptionalist of me!"
+    },
+    {
+      "anchor": "earth-and-Earth",
+      "title": "earth and Earth",
+      "speaker": "Russell Maier",
+      "turn": "11",
+      "from": "Lowercase 'earth' refers to the raw materials of our planet",
+      "to": "if they want them to be true."
+    }
+  ]
+}

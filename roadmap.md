@@ -74,6 +74,7 @@ roadmap.md
 constitution/          identity, purpose, ontology, epistemology, axiology,
                        ethics, humility, exceptionalism, language, newcomers,
                        reciprocity
+  exceptionalism_origins/  study for Author Discussion Mode only
 lexicon/               reviewed entries and contextual examples
 protocols/             engagement, memory, reflection, research, publication
 knowledge/             source manifests and cleared public materials only

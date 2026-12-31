@@ -16,10 +16,19 @@
     "budget": "node --env-file-if-exists=.env backend/src/budget-cli.ts",
     "typecheck": "tsc --noEmit && vue-tsc --noEmit -p frontend",
     "test": "node --test \"tests/unit/*.test.ts\"",
-    "check": "npm run typecheck && npm test && npm run build"
+    "check": "npm run typecheck && npm test && npm run build",
+    "db:setup": "node --env-file-if-exists=.env --env-file-if-exists=.env.migration backend/src/db-cli.ts setup",
+    "db:migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.migration backend/src/db-cli.ts migrate",
+    "db:backup": "node --env-file-if-exists=.env --env-file-if-exists=.env.migration backend/src/db-cli.ts backup",
+    "db:restore": "node --env-file-if-exists=.env --env-file-if-exists=.env.migration backend/src/db-cli.ts restore",
+    "sources:import": "node --env-file-if-exists=.env backend/src/sources-cli.ts import",
+    "sources:search": "node --env-file-if-exists=.env backend/src/sources-cli.ts search",
+    "test:db": "node --test \"tests/integration/*.test.ts\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",
+    "mysql2": "3.27.0",
+    "parse5": "8.1.1",
     "vue": "3.5.48"
   },
   "devDependencies": {

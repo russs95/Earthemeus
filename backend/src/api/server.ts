@@ -3,9 +3,10 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { AddressInfo } from 'node:net';
 import path from 'node:path';
 import type { Config } from '../config.ts';
+import type { ConversationStore } from '../database/store.ts';
 import type { Gateway } from '../models/gateway.ts';
 import { Conversations, RequestError } from './conversations.ts';
-import type { ReplyEvent } from './types.ts';
+import type { Conversation, ReplyEvent } from './types.ts';
 
 const MAX_BODY_BYTES = 100_000;
 const MAX_MESSAGE_CHARACTERS = 20_000;
@@ -39,7 +40,7 @@ function checkCaller(request: IncomingMessage, port: number): void {
   }
 }
 
-async function readMessage(request: IncomingMessage): Promise<string> {
+async function readBody(request: IncomingMessage): Promise<object> {
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const chunk of request as AsyncIterable<Buffer>) {
@@ -53,7 +54,20 @@ async function readMessage(request: IncomingMessage): Promise<string> {
   } catch {
     throw new RequestError(400, 'That request could not be read.');
   }
-  const text = typeof body === 'object' && body !== null && 'text' in body ? body.text : undefined;
+  if (typeof body !== 'object' || body === null) throw new RequestError(400, 'That request could not be read.');
+  return body;
+}
+
+/** Saved unless the page clearly says otherwise, and never in Author Discussion Mode unless it asks. */
+async function readWanted(request: IncomingMessage): Promise<Pick<Conversation, 'inDatabase' | 'authorMode'>> {
+  const { inDatabase = true, authorMode = false } = (await readBody(request)) as Record<string, unknown>;
+  if (typeof inDatabase !== 'boolean') throw new RequestError(400, 'inDatabase must be true or false.');
+  if (typeof authorMode !== 'boolean') throw new RequestError(400, 'authorMode must be true or false.');
+  return { inDatabase, authorMode };
+}
+
+function messageIn(body: object): string {
+  const text = 'text' in body ? body.text : undefined;
   if (typeof text !== 'string' || !text.trim()) throw new RequestError(400, 'Write something first.');
   if (text.length > MAX_MESSAGE_CHARACTERS) {
     throw new RequestError(413, `Keep a message under ${MAX_MESSAGE_CHARACTERS.toLocaleString('en')} characters.`);
@@ -63,8 +77,8 @@ async function readMessage(request: IncomingMessage): Promise<string> {
 
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
-export function createApp(config: Config, gateway: Gateway): Server {
-  const conversations = new Conversations(config, gateway);
+export function createApp(config: Config, gateway: Gateway, store?: ConversationStore): Server {
+  const conversations = new Conversations(config, gateway, store);
   const pages = path.join(config.root, 'frontend/dist');
 
   const json = (response: ServerResponse, status: number, body: unknown): void => {
@@ -86,7 +100,7 @@ export function createApp(config: Config, gateway: Gateway): Server {
   }
 
   async function converse(id: string, request: IncomingMessage, response: ServerResponse): Promise<void> {
-    const text = await readMessage(request);
+    const text = messageIn(await readBody(request));
     const send = (event: ReplyEvent): void => {
       if (!response.headersSent) {
         response.writeHead(200, { ...HEADERS, 'Content-Type': 'application/x-ndjson; charset=utf-8' });
@@ -106,12 +120,18 @@ export function createApp(config: Config, gateway: Gateway): Server {
 
   async function route(request: IncomingMessage, response: ServerResponse): Promise<void> {
     checkCaller(request, (server.address() as AddressInfo).port);
-    const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+    const { pathname, searchParams } = new URL(request.url ?? '/', 'http://localhost');
     const call = `${request.method} ${pathname}`;
-    if (call === 'GET /api/v1/status') return json(response, 200, await conversations.status());
-    if (call === 'POST /api/v1/conversations') return json(response, 201, await conversations.start());
+    if (call === 'GET /api/v1/status') return json(response, 200, await conversations.status(searchParams.get('authorMode') === 'true'));
+    if (call === 'POST /api/v1/conversations') return json(response, 201, await conversations.start(await readWanted(request)));
     const turn = /^POST \/api\/v1\/conversations\/([0-9a-f-]{36})\/turns$/.exec(call);
     if (turn) return converse(turn[1]!, request, response);
+    const entry = /^POST \/api\/v1\/conversations\/([0-9a-f-]{36})\/understanding$/.exec(call);
+    if (entry) {
+      const body = await readBody(request);
+      const proposal = 'proposal' in body && typeof body.proposal === 'string' ? body.proposal : undefined;
+      return json(response, 201, conversations.addEntry(entry[1]!, messageIn(body), proposal));
+    }
     if (request.method === 'GET' && !pathname.startsWith('/api/')) return page(pathname, response);
     throw new RequestError(404, 'Not found.');
   }

@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { APP_USER, DATABASE, SOCKET, type Access } from './database/connection.ts';
 
 export const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'] as const;
 export type Effort = (typeof EFFORTS)[number];
@@ -13,6 +14,9 @@ export interface Config {
   maxOutputTokens: number;
   monthlyLimitUsd: number;
   port: number;
+  databaseSocket: string;
+  /** Missing until `npm run db:setup` has run. Her records are then saved as files alone. */
+  database?: Access;
 }
 
 function numberFrom(env: NodeJS.ProcessEnv, name: string, fallback: number, min: number): number {
@@ -40,6 +44,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   if (!EFFORTS.includes(effort)) {
     throw new Error(`MODEL_EFFORT must be one of ${EFFORTS.join(', ')}, not "${effort}".`);
   }
+  const databaseSocket = env.DB_SOCKET?.trim() || SOCKET;
+  const password = env.DB_APP_PASSWORD?.trim();
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   return {
     root,
@@ -50,5 +56,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     maxOutputTokens: integerFrom(env, 'MAX_OUTPUT_TOKENS', 16_000, 1_024),
     monthlyLimitUsd: numberFrom(env, 'MONTHLY_LIMIT_USD', 25, 0),
     port: integerFrom(env, 'PORT', 4180, 0),
+    databaseSocket,
+    ...(password && { database: { socketPath: databaseSocket, user: APP_USER, password, database: DATABASE } }),
   };
 }

@@ -16,6 +16,10 @@ For project writing, credit “Earthemeus”, link to <https://github.com/russs9
 
 For the *Tractatus Ayyew*, credit Russell Maier and Banayan Angway, link to the passage at <https://book.earthen.io/en/> and follow the Earthbook licence.
 
+The page's logo is the *Tractatus Ayyew* mandala, in `frontend/src/assets/`. Both files are unchanged copies from the Earthbook ([black](https://book.earthen.io/assets/svgs/tractatus-mandala-full-black.svg), [white](https://book.earthen.io/assets/svgs/tractatus-mandala-full-white.svg)). Keep them unaltered.
+
 ## Material not covered
+
+The five essays by Russell Maier in `constitution/exceptionalism_origins/`, marked `status: source`, are copies of his published writing at [Earthen.io](https://earthen.io/). They remain his, and the licences above do not apply to them unless he says so.
 
 These licences do not extend to transcripts of actual conversations, including the founding dialogue, or to Moltbook posts and other third-party material. Their inclusion grants no permission to reuse them unless the file itself says so.

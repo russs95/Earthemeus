@@ -30,6 +30,9 @@ export interface Budget {
   open: OpenReservation[];
 }
 
+/** 'off' means no database is set up, so conversations are saved as files alone. */
+export type DatabaseState = 'ready' | 'unavailable' | 'off';
+
 /** What shaped a reply. */
 export interface Provenance {
   provider: string;
@@ -43,11 +46,21 @@ export interface Provenance {
 export interface Status {
   provenance: Provenance;
   budget: Budget;
+  database: DatabaseState;
 }
 
 export interface Conversation {
   id: string;
   provenance: Provenance;
+  /** Fixed when the conversation starts. False for a test conversation. */
+  inDatabase: boolean;
+  /** Fixed when the conversation starts. Only then is she given the study of exceptionalism's origins. */
+  authorMode: boolean;
+}
+
+export interface EntryRecord {
+  file: string;
+  revision: string;
 }
 
 export interface ReplyRecord {
@@ -56,6 +69,10 @@ export interface ReplyRecord {
   model: string;
   outcome: Outcome;
   costUsd: number;
+  /** Where the exchange was saved, or null if it could not be. */
+  savedTo: string | null;
+  /** Null when this conversation is kept out of the database. */
+  savedInDatabase: boolean | null;
 }
 
 /** One JSON object per line. */

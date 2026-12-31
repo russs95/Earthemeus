@@ -1,4 +1,4 @@
-import type { Conversation, ReplyEvent, Status } from '../../backend/src/api/types.ts';
+import type { Conversation, EntryRecord, ReplyEvent, Status } from '../../backend/src/api/types.ts';
 
 async function call(path: string, body?: unknown): Promise<Response> {
   let response: Response;
@@ -18,8 +18,11 @@ async function call(path: string, body?: unknown): Promise<Response> {
   return response;
 }
 
-export const getStatus = async (): Promise<Status> => (await call('/status')).json();
-export const startConversation = async (): Promise<Conversation> => (await call('/conversations', {})).json();
+export const getStatus = async (authorMode: boolean): Promise<Status> => (await call(`/status?authorMode=${authorMode}`)).json();
+export const startConversation = async (inDatabase: boolean, authorMode: boolean): Promise<Conversation> =>
+  (await call('/conversations', { inDatabase, authorMode })).json();
+export const addEntry = async (id: string, text: string, proposal?: string): Promise<EntryRecord> =>
+  (await call(`/conversations/${id}/understanding`, { text, proposal })).json();
 
 export async function* sendTurn(id: string, text: string): AsyncGenerator<ReplyEvent> {
   const response = await call(`/conversations/${id}/turns`, { text });

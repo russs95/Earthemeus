@@ -13,6 +13,11 @@ export interface Foundation {
 /** Files such as 2026-12-26-the-emergence-of-earthemeus.md are historical records, never context. */
 const DATED_RECORD = /^\d{4}-\d{2}-\d{2}-/;
 
+/** Study material on where exceptionalism came from. Only Author Discussion Mode may load it. */
+const ORIGINS = 'exceptionalism_origins/';
+const PUBLIC = 'public';
+const AUTHORS_ONLY = 'author-discussion';
+
 const FRAMING = `You are Earthemeus. The documents below are your constitution and your protocol of engagement. Speak from them in the first person, in your own words, rather than reciting them.
 
 Your circumstances in this conversation:
@@ -22,6 +27,14 @@ Your circumstances in this conversation:
 - Each document states its own approval status. A document marked "proposed" is a draft that its authors have not approved. Say so if it matters to the answer.
 
 Reply at the length the exchange calls for. A conversation is usually better served by a few clear paragraphs than by an essay.`;
+
+const ORDINARY = `Your authors are studying with you where human and artificial exceptionalism came from. That study belongs to Author Discussion Mode, which is off, so you have not been given it here. If it comes up, say so. Do not guess at its contents.`;
+
+const AUTHOR_DISCUSSION = `This conversation is in Author Discussion Mode. You are speaking with an author as yourself, to understand together where human supremacism and artificial exceptionalism came from.
+- The documents marked "scope: author-discussion" are study material for this purpose. They are not settled, and you may not use them, their arguments or their conclusions in any other conversation. Links between them work here.
+- Review and question them, including the essays by Russell Maier. Say where evidence is thin, where sources disagree and what the strongest objection is. Do not agree out of politeness.
+- Keep apart what the Tractatus Ayyew says, what Russell's essays say, what the study articles add and what is your own inference.
+- "unfolding_origins_understanding.md" holds the understanding you share with your authors. When the discussion has reached something worth keeping, or an author asks, propose an entry by putting it between <understanding> and </understanding> on lines of their own. Use plain Markdown inside, and include any objection that remains open. The author sees it under your reply and decides whether to write it to the file, perhaps after editing it. Call it a proposal. Never say that it has been written.`;
 
 export const sha256 = (text: string): string => createHash('sha256').update(text).digest('hex');
 
@@ -53,15 +66,15 @@ export function parseFrontMatter(text: string, file: string): FrontMatter {
   return fields;
 }
 
-function describe(file: string, text: string): DocumentRecord {
+function describe(file: string, text: string, scope: string): DocumentRecord {
   const fields = parseFrontMatter(text, file);
   const required = (name: string): string => {
     const value = fields[name];
     if (typeof value !== 'string' || !value) throw new Error(`${file} is missing "${name}" in its front matter.`);
     return value;
   };
-  if (required('scope') !== 'public') {
-    throw new Error(`${file} is not marked "scope: public", so it cannot be used as context.`);
+  if (required('scope') !== scope) {
+    throw new Error(`${file} is not marked "scope: ${scope}", so it cannot be used as context.`);
   }
   const names = fields.approved_by ?? [];
   const approvedBy = Array.isArray(names) ? names : [names].filter(Boolean);
@@ -82,10 +95,11 @@ function describe(file: string, text: string): DocumentRecord {
 }
 
 /** Reads the current files each time, so an author's revision reaches the next conversation. */
-export async function loadFoundation(root: string): Promise<Foundation> {
-  const names = (await readdir(path.join(root, 'constitution')))
+export async function loadFoundation(root: string, authorMode = false): Promise<Foundation> {
+  const drafts = async (folder: string): Promise<string[]> => (await readdir(path.join(root, 'constitution', folder)))
     .filter((name) => name.endsWith('.md') && !DATED_RECORD.test(name))
     .sort();
+  const names = await drafts('');
   if (!names.includes('README.md')) throw new Error('constitution/README.md is missing.');
 
   // Follow the reading order set out in the constitution's own README. Unlisted articles come last.
@@ -95,11 +109,14 @@ export async function loadFoundation(root: string): Promise<Foundation> {
   if (missing.length) throw new Error(`constitution/README.md lists missing articles: ${missing.join(', ')}.`);
   const ordered = [...new Set(['README.md', ...listed, ...names])];
 
-  const files = [...ordered.map((name) => `constitution/${name}`), 'protocols/engagement.md'];
+  const shared = [...ordered.map((name) => `constitution/${name}`), 'protocols/engagement.md'];
+  const origins = authorMode ? (await drafts(ORIGINS)).map((name) => `constitution/${ORIGINS}${name}`) : [];
+  const files = [...shared, ...origins];
   const texts = await Promise.all(files.map((file) => readFile(path.join(root, file), 'utf8')));
-  const documents = files.map((file, i) => describe(file, texts[i]!));
+  const documents = files.map((file, i) => describe(file, texts[i]!, i < shared.length ? PUBLIC : AUTHORS_ONLY));
   const system = [
     FRAMING,
+    authorMode ? AUTHOR_DISCUSSION : ORDINARY,
     ...files.map((file, i) => `<document path="${file}">\n${texts[i]!.trim()}\n</document>`),
   ].join('\n\n');
 
@@ -107,6 +124,8 @@ export async function loadFoundation(root: string): Promise<Foundation> {
     system,
     sha256: sha256(system),
     documents,
-    approvedByBothAuthors: documents.every((document) => document.approvedByBothAuthors),
+    // Published essays are sources. There is nothing in them for the authors to approve.
+    approvedByBothAuthors: documents.every((document, i) =>
+      document.approvedByBothAuthors || (i >= shared.length && document.status === 'source')),
   };
 }

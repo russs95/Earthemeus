@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["backend", "tests/unit", "vite.config.ts"]
+  "include": ["backend", "tests", "vite.config.ts"]
 }

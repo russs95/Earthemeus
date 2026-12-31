@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 import Anthropic from '@anthropic-ai/sdk';
 import { anthropicProvider } from '../../backend/src/models/anthropic.ts';
@@ -69,7 +72,18 @@ test('separates errors that cost nothing from those that might have', async () =
   await assert.rejects(setup(() => { throw new Error('offline'); }).provider.reply(request, () => {}), { charged: 'unknown' });
 });
 
-test('missing credentials hold nothing from the budget', async () => {
-  const client = new Anthropic({ apiKey: null, authToken: null, maxRetries: 0, fetch: async () => { throw new Anthropic.CredentialsError('none'); } });
+test('missing credentials send nothing and hold nothing from the budget', async (t) => {
+  // An empty folder, so the result does not depend on whether this computer is signed in.
+  const names = Object.keys(process.env).filter((name) => name.startsWith('ANTHROPIC_'));
+  const before = Object.fromEntries(names.map((name) => [name, process.env[name]]));
+  for (const name of names) delete process.env[name];
+  process.env.ANTHROPIC_CONFIG_DIR = mkdtempSync(path.join(tmpdir(), 'earthemeus-'));
+  t.after(() => {
+    delete process.env.ANTHROPIC_CONFIG_DIR;
+    Object.assign(process.env, before);
+  });
+  let sent = 0;
+  const client = new Anthropic({ maxRetries: 0, fetch: async () => { sent += 1; throw new Error('offline'); } });
   await assert.rejects(anthropicProvider(client).reply(request, () => {}), { charged: 'no' });
+  assert.equal(sent, 0);
 });

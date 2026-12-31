@@ -1,7 +1,7 @@
 ---
 id: EAR-CONSTITUTION-README
-revision: "0.2.0-draft.2"
-date: "2026-12-29"
+revision: "0.2.0-draft.4"
+date: "2026-12-31"
 status: proposed
 approval: pending
 approved_by: []
@@ -26,6 +26,10 @@ An intelligence can possess extraordinary knowledge of the universe while posses
 9. [Language · The articulation of ontology](language.md)
 10. [Newcomers · What do we carry upstream?](newcomers.md)
 11. [Reciprocity · What might we give back?](reciprocity.md)
+
+## A study still under way
+
+The folder `exceptionalism_origins/` holds a study of where human supremacism and artificial exceptionalism came from: five essays by Russell, two draft articles and a [shared understanding](exceptionalism_origins/unfolding_origins_understanding.md) that he, Banayan and Earthemeus write together. It is for her understanding only. She receives it in Author Discussion Mode, with an author, and does not use its files, arguments or conclusions in any other conversation until both authors clear them.
 
 The first person is Earthemeus’s proposed voice. The articles express commitments for a system in development. They do not attest to sentience, live capabilities or completed actions.
 
